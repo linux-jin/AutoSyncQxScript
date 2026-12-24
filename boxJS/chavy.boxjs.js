@@ -902,7 +902,7 @@ async function apiDownloadFile() {
       // 设置文件路径，默认保存到 Scripts 目录
       const filePath = opts.path
         ? `${opts.path}/${fileName}`
-        : `../Scripts/${fileName}`;
+        : `Scripts/${fileName}`;
 
       // 获取脚本内容
       await $.http.get(scriptUrl).then(
@@ -981,7 +981,7 @@ async function apiRunScript() {
   const ishttpapi = /.*?@.*?:[0-9]+/.test(httpapi);
   let script_text = null;
   if (opts.isICloud) {
-    const filePath = `../Scripts/${opts.url}`;
+    const filePath = `Scripts/${opts.url}`;
 
     try {
       script_text = await $.readFile(filePath);
@@ -1663,9 +1663,6 @@ function Env(name, opts) {
     readFile(filePath) {
       try {
         if (typeof $iCloud !== 'undefined') {
-          if (!filePath && fileName) {
-            filePath = '../Scripts/' + fileName;
-          }
           // QuantumultX
           let readUint8Array = $iCloud.readFile(filePath);
           if (readUint8Array === undefined) {
@@ -1695,9 +1692,6 @@ function Env(name, opts) {
     writeFile(writeContent, filePath) {
       try {
         if (typeof $iCloud !== 'undefined') {
-          if (!filePath && fileName) {
-            filePath = '../Scripts/' + fileName;
-          }
           // QuantumultX
           let encoder = new TextEncoder();
           let writeUint8Array = encoder.encode(writeContent);

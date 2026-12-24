@@ -27,7 +27,7 @@ $.KEY_cursessions = 'chavy_boxjs_cur_sessions';
   // 写入 iCloud
   await $.writeFile(
     JSON.stringify(backupData, null, 2),
-    `../boxjs/boxjs_${new Date().getDate()}.json`
+    `boxjs/boxjs_${new Date().getDate()}.json`,
   );
 
   $.log('✅ BoxJS 数据已备份到 iCloud 云盘的 QX boxjs 目录下');
@@ -142,7 +142,7 @@ function getVersions() {
         $.json = {};
       }
     },
-    () => ($.json = {})
+    () => ($.json = {}),
   );
 }
 
@@ -591,9 +591,7 @@ function Env(name, opts) {
    readFile(filePath) {
       try {
         if (typeof $iCloud !== 'undefined') {
-          if (!filePath) {
-            filePath = '../Scripts/' + fileName;
-          }
+
           // QuantumultX
           let readUint8Array = $iCloud.readFile(filePath);
           if (readUint8Array === undefined) {
@@ -621,9 +619,7 @@ function Env(name, opts) {
     writeFile(writeContent, filePath) {
       try {
         if (typeof $iCloud !== 'undefined') {
-          if (!filePath) {
-            filePath = '../Scripts/' + fileName;
-          }
+
           // QuantumultX
           let encoder = new TextEncoder();
           let writeUint8Array = encoder.encode(writeContent);

@@ -156,7 +156,8 @@ async function task() {
     const ql = new Qinglong(qlAddr, clientId, clientSecret);
     try {
       await ql.init();
-      const fileContent = await $.readFile();
+      const filePath = `Scripts/${fileName}`;
+      const fileContent = await $.readFile(filePath);
       if (!fileContent) {
         console.log(
           `[*] 读取文件失败，请检查是否存在 ${fileName} 该文件，再执行此脚本！`,
@@ -346,9 +347,7 @@ function Env(name, opts) {
     readFile(filePath) {
       try {
         if (typeof $iCloud !== 'undefined') {
-          if (!filePath) {
-            filePath = '../Scripts/' + fileName;
-          }
+
           // QuantumultX
           let readUint8Array = $iCloud.readFile(filePath);
           if (readUint8Array === undefined) {
@@ -376,9 +375,7 @@ function Env(name, opts) {
     writeFile(writeContent, filePath) {
       try {
         if (typeof $iCloud !== 'undefined') {
-          if (!filePath) {
-            filePath = '../Scripts/' + fileName;
-          }
+
           // QuantumultX
           let encoder = new TextEncoder();
           let writeUint8Array = encoder.encode(writeContent);

@@ -160,7 +160,7 @@ if (
   // console.log(html);
 }
 
-html = html.replace(/<!--[\s\S]*?-->/g, '');
+// html = html.replace(/<!--[\s\S]*?-->/g, '');
 
 // 去除html原有vconsole script标签
 html = html.replace(/<script[^<]*vconsole(\.min)?\.js.*?<\/script>/gi, '');

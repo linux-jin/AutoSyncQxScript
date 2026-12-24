@@ -220,7 +220,7 @@ function Env(name, opts) {
         let httpApi = this.getData('@chavy_boxjs_userCfgs.httpApi');
         httpApi = httpApi ? httpApi.replace(/\n/g, '').trim() : httpApi;
         let httpApi_timeout = this.getData(
-          '@chavy_boxjs_userCfgs.httpApi_timeout'
+          '@chavy_boxjs_userCfgs.httpApi_timeout',
         );
         httpApi_timeout = httpApi_timeout ? httpApi_timeout * 1 : 20;
         httpApi_timeout =
@@ -251,7 +251,7 @@ function Env(name, opts) {
         const curDirDataFilePath = this.path.resolve(this.dataFile);
         const rootDirDataFilePath = this.path.resolve(
           process.cwd(),
-          this.dataFile
+          this.dataFile,
         );
         const isCurDirDataFile = this.fs.existsSync(curDirDataFilePath);
         const isRootDirDataFile =
@@ -272,9 +272,6 @@ function Env(name, opts) {
     readFile(filePath) {
       try {
         if (typeof $iCloud !== 'undefined') {
-          if (!filePath) {
-            filePath = '../Scripts/' + fileName;
-          }
           // QuantumultX
           let readUint8Array = $iCloud.readFile(filePath);
           if (readUint8Array === undefined) {
@@ -303,9 +300,6 @@ function Env(name, opts) {
     writeFile(writeContent, filePath) {
       try {
         if (typeof $iCloud !== 'undefined') {
-          if (!filePath) {
-            filePath = '../Scripts/' + fileName;
-          }
           // QuantumultX
           let encoder = new TextEncoder();
           let writeUint8Array = encoder.encode(writeContent);
@@ -331,7 +325,7 @@ function Env(name, opts) {
         const curDirDataFilePath = this.path.resolve(this.dataFile);
         const rootDirDataFilePath = this.path.resolve(
           process.cwd(),
-          this.dataFile
+          this.dataFile,
         );
         const isCurDirDataFile = this.fs.existsSync(curDirDataFilePath);
         const isRootDirDataFile =
@@ -369,7 +363,7 @@ function Env(name, opts) {
             Object(a[c]) === a[c]
               ? a[c]
               : (a[c] = Math.abs(path[i + 1]) >> 0 === +path[i + 1] ? [] : {}),
-          obj
+          obj,
         )[path[path.length - 1]] = value;
       return obj;
     }
@@ -533,10 +527,10 @@ function Env(name, opts) {
                 null,
                 { status, statusCode, headers, body, bodyBytes },
                 body,
-                bodyBytes
+                bodyBytes,
               );
             },
-            (err) => callback((err && err.error) || 'UndefinedError')
+            (err) => callback((err && err.error) || 'UndefinedError'),
           );
           break;
         case 'Node.js':
@@ -571,7 +565,7 @@ function Env(name, opts) {
                 callback(
                   null,
                   { status, statusCode, headers, rawBody, body },
-                  body
+                  body,
                 );
               },
               (err) => {
@@ -579,9 +573,9 @@ function Env(name, opts) {
                 callback(
                   error,
                   resp,
-                  resp && iconv.decode(resp.rawBody, this.encoding)
+                  resp && iconv.decode(resp.rawBody, this.encoding),
                 );
-              }
+              },
             );
           break;
       }
@@ -658,10 +652,10 @@ function Env(name, opts) {
                 null,
                 { status, statusCode, headers, body, bodyBytes },
                 body,
-                bodyBytes
+                bodyBytes,
               );
             },
-            (err) => callback((err && err.error) || 'UndefinedError')
+            (err) => callback((err && err.error) || 'UndefinedError'),
           );
           break;
         case 'Node.js':
@@ -675,7 +669,7 @@ function Env(name, opts) {
               callback(
                 null,
                 { status, statusCode, headers, rawBody, body },
-                body
+                body,
               );
             },
             (err) => {
@@ -683,9 +677,9 @@ function Env(name, opts) {
               callback(
                 error,
                 resp,
-                resp && iconv.decode(resp.rawBody, this.encoding)
+                resp && iconv.decode(resp.rawBody, this.encoding),
               );
-            }
+            },
           );
           break;
       }
@@ -714,7 +708,7 @@ function Env(name, opts) {
       if (/(y+)/.test(fmt))
         fmt = fmt.replace(
           RegExp.$1,
-          (date.getFullYear() + '').substr(4 - RegExp.$1.length)
+          (date.getFullYear() + '').substr(4 - RegExp.$1.length),
         );
       for (let k in o)
         if (new RegExp('(' + k + ')').test(fmt))
@@ -722,7 +716,7 @@ function Env(name, opts) {
             RegExp.$1,
             RegExp.$1.length == 1
               ? o[k]
-              : ('00' + o[k]).substr(('' + o[k]).length)
+              : ('00' + o[k]).substr(('' + o[k]).length),
           );
       return fmt;
     }
@@ -944,7 +938,7 @@ function Env(name, opts) {
         console.log(
           `${this.logLevelPrefixs.debug}${logs
             .map((l) => l ?? String(l))
-            .join(this.logSeparator)}`
+            .join(this.logSeparator)}`,
         );
       }
     }
@@ -957,7 +951,7 @@ function Env(name, opts) {
         console.log(
           `${this.logLevelPrefixs.info}${logs
             .map((l) => l ?? String(l))
-            .join(this.logSeparator)}`
+            .join(this.logSeparator)}`,
         );
       }
     }
@@ -970,7 +964,7 @@ function Env(name, opts) {
         console.log(
           `${this.logLevelPrefixs.warn}${logs
             .map((l) => l ?? String(l))
-            .join(this.logSeparator)}`
+            .join(this.logSeparator)}`,
         );
       }
     }
@@ -983,7 +977,7 @@ function Env(name, opts) {
         console.log(
           `${this.logLevelPrefixs.error}${logs
             .map((l) => l ?? String(l))
-            .join(this.logSeparator)}`
+            .join(this.logSeparator)}`,
         );
       }
     }
@@ -1011,7 +1005,7 @@ function Env(name, opts) {
             `❗️${this.name}, 错误!`,
             msg,
             typeof err.message !== 'undefined' ? err.message : err,
-            err.stack
+            err.stack,
           );
           break;
       }

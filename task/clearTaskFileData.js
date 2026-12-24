@@ -14,7 +14,8 @@ if (needBoxJS === 'true') {
   .finally(() => $.done());
 
 async function task() {
-  const fileContent = await $.readFile();
+  const filePath = `Scripts/${fileName}`;
+  const fileContent = await $.readFile(filePath);
 
   if (
     fileContent.includes(`//注入数据start`) &&
@@ -22,9 +23,9 @@ async function task() {
   ) {
     const _fileContent = fileContent.replace(
       /(\/\/注入数据start)[\s\S\n]*(\/\/注入数据end\n)/,
-      `$1\n$2`
+      `$1\n$2`,
     );
-    await $.writeFile(_fileContent);
+    await $.writeFile(_fileContent, filePath);
   } else {
     console.log(`无需合并，已存在数据。`);
   }
@@ -204,9 +205,7 @@ function Env(name, opts) {
    readFile(filePath) {
       try {
         if (typeof $iCloud !== 'undefined') {
-          if (!filePath) {
-            filePath = '../Scripts/' + fileName;
-          }
+
           // QuantumultX
           let readUint8Array = $iCloud.readFile(filePath);
           if (readUint8Array === undefined) {
@@ -234,9 +233,7 @@ function Env(name, opts) {
     writeFile(writeContent, filePath) {
       try {
         if (typeof $iCloud !== 'undefined') {
-          if (!filePath) {
-            filePath = '../Scripts/' + fileName;
-          }
+
           // QuantumultX
           let encoder = new TextEncoder();
           let writeUint8Array = encoder.encode(writeContent);

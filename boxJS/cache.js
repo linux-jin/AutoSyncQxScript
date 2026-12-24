@@ -6,8 +6,8 @@ const CACHE_KEYANDHEADERS = CACHE_KEY + '_headers';
 const IS_FONT = /fonts\.googleapis\.com|fonts\.gstatic\.com/.test(CDN_URL);
 
 (async () => {
-  const cache = $.readFile(`../cache/${CACHE_KEY}`);
-  const cacheHeaders = $.readFile(`../cache/${CACHE_KEYANDHEADERS}.txt`);
+  const cache = $.readFile(`cache/${CACHE_KEY}`);
+  const cacheHeaders = $.readFile(`cache/${CACHE_KEYANDHEADERS}.txt`);
   if (cache && cacheHeaders) {
     console.log(`使用缓存: ${CACHE_KEY}`);
 
@@ -72,10 +72,10 @@ const IS_FONT = /fonts\.googleapis\.com|fonts\.gstatic\.com/.test(CDN_URL);
         }
 
         // 写入 iCloud
-        await $.writeFile(resp.body, `../cache/${CACHE_KEY}`);
+        await $.writeFile(resp.body, `cache/${CACHE_KEY}`);
         await $.writeFile(
           JSON.stringify(resp.headers, null, 2),
-          `../cache/${CACHE_KEYANDHEADERS}.txt`,
+          `cache/${CACHE_KEYANDHEADERS}.txt`,
         );
       }
       $.done({
@@ -449,9 +449,6 @@ function Env(name, opts) {
     readFile(filePath) {
       try {
         if (typeof $iCloud !== 'undefined') {
-          if (!filePath) {
-            filePath = '../Scripts/' + fileName;
-          }
           // QuantumultX
           let readUint8Array = $iCloud.readFile(filePath);
           if (readUint8Array === undefined) {
@@ -480,9 +477,6 @@ function Env(name, opts) {
     writeFile(writeContent, filePath) {
       try {
         if (typeof $iCloud !== 'undefined') {
-          if (!filePath) {
-            filePath = '../Scripts/' + fileName;
-          }
           // QuantumultX
           let encoder = new TextEncoder();
           let writeUint8Array = encoder.encode(writeContent);

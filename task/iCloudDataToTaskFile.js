@@ -14,10 +14,11 @@ if (needBoxJS === 'true') {
   .finally(() => $.done());
 
 async function task() {
-  let fileContent = await $.readFile(); // 读取js文件
+  const filePath = `Scripts/${fileName}`;
+  let fileContent = await $.readFile(filePath); // 读取js文件
   // 读取iCloud文件的数据
-  const filePath = `id77/${fileName.replace('.js', '.txt')}`;
-  const reqArrStr = await $.readFile(filePath);
+  const dataFilePath = `id77/${fileName.replace('.js', '.txt')}`;
+  const reqArrStr = await $.readFile(dataFilePath);
 
   let _fileContent = '';
   if (reqArrStr && !fileContent.includes(reqArrStr)) {
@@ -29,9 +30,9 @@ async function task() {
           // 检查匹配内容前是否有 //（避免重复添加）
           const hasComment = string.slice(0, offset).trim().endsWith('//');
           return hasComment ? match : `// ${match}`;
-        }
+        },
       );
-    await $.writeFile(_fileContent);
+    await $.writeFile(_fileContent, filePath);
   } else {
     console.log(`无需合并，已存在数据。`);
   }
@@ -235,9 +236,7 @@ function Env(name, opts) {
    readFile(filePath) {
       try {
         if (typeof $iCloud !== 'undefined') {
-          if (!filePath) {
-            filePath = '../Scripts/' + fileName;
-          }
+
           // QuantumultX
           let readUint8Array = $iCloud.readFile(filePath);
           if (readUint8Array === undefined) {
@@ -265,9 +264,7 @@ function Env(name, opts) {
     writeFile(writeContent, filePath) {
       try {
         if (typeof $iCloud !== 'undefined') {
-          if (!filePath) {
-            filePath = '../Scripts/' + fileName;
-          }
+
           // QuantumultX
           let encoder = new TextEncoder();
           let writeUint8Array = encoder.encode(writeContent);
