@@ -36,7 +36,6 @@ if ($request.url.includes('/seckill')) {
 
 let notCache = $.getData('id77_notCache') == 1 || false;
 let editDomClass = $.getData('id77_editDomClass');
-let toolSwitch = $.getData('id77_tools_switch');
 const clicker_off_zIndex = $.getData('id77_clicker_off_zIndex') || 10001;
 const clicker_frequency = $.getData('id77_clicker_frequency') || 10;
 const click_interval = $.getData('id77_click_interval') || 100;
@@ -215,9 +214,6 @@ if ($request.url.includes('lovemojit')) {
   html = html.replace(/ over-btn/g, '');
   html = html.replace(/ grey-btn/g, ' get-btn');
 }
-
-// 去除input只能相机
-html = html.replace(/capture=?/g, '');
 
 html = html.replace(
   /opendate=\d+;openhours=\d+;gifthours=\d+/g,
@@ -1079,13 +1075,79 @@ try {
 
       injectVConsole();
 
-      window.addEventListener('hashchange', function() {
-        if (window.vConsole && window.vConsole.destroy) {
-          window.vConsole.destroy();
-          window.vConsole = null;
+      window.addEventListener('hashchange', function () {
+        const vConsoleInstance =
+          window._${prefix}_id77_vConsole || window.vConsole;
+
+        // 销毁旧实例
+        if (vConsoleInstance && typeof vConsoleInstance.destroy === 'function') {
+          try {
+            vConsoleInstance.destroy();
+          } catch (error) {
+            console.warn('销毁 vConsole 失败：', error);
+          }
         }
+
+        // 清空实例引用，但保留 window.VConsole 构造函数
+        window._${prefix}_id77_vConsole = null;
+        window.vConsole = null;
         window._${prefix}_id77_init_called = false;
+
+        // 删除旧按钮，避免重新初始化后出现重复 ID
+        const oldBtns = document.getElementById('_${prefix}_id77_btns');
+        if (oldBtns) {
+          oldBtns.remove();
+        }
+
+        // 构造函数还在，会直接重新初始化，不需要重新下载脚本
         setTimeout(injectVConsole, 300);
+      });
+    })();
+
+    (function () {
+      function removeCapture(root) {
+        if (!root) return;
+
+        // 处理 root 自身就是 input 的情况
+        if (
+          root.nodeType === 1 &&
+          root.matches('input[capture]')
+        ) {
+          root.removeAttribute('capture');
+        }
+
+        // 处理 root 下面的 input
+        if (root.querySelectorAll) {
+          root.querySelectorAll('input[capture]').forEach(function (input) {
+            input.removeAttribute('capture');
+          });
+        }
+      }
+
+      // 清理当前已经存在的输入框
+      removeCapture(document);
+
+      // 处理后续解析或 JS 动态创建的输入框
+      const observer = new MutationObserver(function (mutations) {
+        mutations.forEach(function (mutation) {
+          if (mutation.type === 'attributes') {
+            removeCapture(mutation.target);
+            return;
+          }
+
+          mutation.addedNodes.forEach(function (node) {
+            if (node.nodeType === 1) {
+              removeCapture(node);
+            }
+          });
+        });
+      });
+
+      observer.observe(document, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['capture'],
       });
     })();
   </script>
@@ -2988,7 +3050,7 @@ try {
       const excludeElement = document.getElementById('__vconsole'); // 要排除的元素
 
       // 判断点击的元素是否是排除元素本身或其子元素
-      if (excludeElement && excludeElement.contains(event.target)) {
+      if (excludeElement && excludeElement.contains(e.target)) {
           return; // 直接返回，不执行后续逻辑
       }
       _${prefix}_selectedDom = e.target;
@@ -3115,7 +3177,12 @@ try {
         }
 
         Map = _${prefix}_id77_Map;
-        window._${prefix}_id77_vConsole = new VConsole(_${prefix}_id77_vConsoleOptions);
+        const vConsoleInstance = new VConsole(
+          _${prefix}_id77_vConsoleOptions
+        );
+
+        window._${prefix}_id77_vConsole = vConsoleInstance;
+        window.vConsole = vConsoleInstance;
         if (_${prefix}_id77_needHideSwitch) {
            _${prefix}_id77_vConsole.hideSwitch(); 
         }
